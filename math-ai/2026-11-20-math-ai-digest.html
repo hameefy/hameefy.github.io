@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics &amp; AI Digest — 20 November 2026</title>
+<meta name="description" content="Math and AI digest: auditing AI-generated numerical kernels, variationally correct nonlinear operator learning, reusable CFSG formalization, and parallel latent neural operators.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="site-header"><div class="header-inner">
+<p class="site-name"><a href="../index.html">Hassan Mohammad</a></p>
+<nav class="site-nav" aria-label="Primary"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../cv.html">CV</a></li><li><a href="../people.html">People</a></li><li><a href="../news.html">News</a></li><li><a href="../math-ai.html" class="active">Math &amp; AI</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../artifacts.html">Artifacts</a></li><li><a href="../contact.html">Contact</a></li>
+</ul></nav></div></header>
+<main class="digest-article">
+<p class="eyebrow">Mathematics &amp; Artificial Intelligence · Issue 10</p>
+<h1>Auditing AI numerical kernels, variationally correct operators and reusable formal mathematics</h1>
+<div class="article-meta">Published <time datetime="2026-11-20">20 November 2026</time> · Curated by Hassan Mohammad</div>
+<p class="coverage">Coverage: substantive releases from 13–19 November 2026. Four developments met the threshold. The week’s most durable message is that impressive speed or benchmark accuracy is not evidence of numerical reliability. Stronger contributions connect learned systems to explicit error norms, adversarial audit cases, kernel-checked proof artifacts or inspectable implementations.</p>
+
+<section class="reading-order" aria-labelledby="reading-order-title"><h2 id="reading-order-title">Reading order</h2><ol>
+<li><a href="#trustworthy-numerics">Trustworthy Numerical Software in the Age of AI</a> — strongest evaluation and negative result.</li>
+<li><a href="#variational-operator">Variationally correct physics-informed operator learning</a> — strongest mathematical-method contribution.</li>
+<li><a href="#cfsg-applications">Beyond the Classification: What the CFSG Corpus Unlocks</a> — largest reusable formal-mathematics artifact.</li>
+<li><a href="#pano">PANO</a> — promising neural-operator architecture with broad author-run evaluation.</li>
+</ol></section>
+
+<article class="paper-entry" id="trustworthy-numerics">
+<div class="entry-kicker">Numerical linear algebra · Strong audit result · Read first</div>
+<h2>1. Trustworthy Numerical Software in the Age of AI: What Would Turing Do?</h2>
+<p class="paper-byline"><strong>Kimon Fountoulakis, Maksim Melnichenko, Muhammad Fetrat Qharabagh, Georgios Alexandros Georgantzas, George Spyrou, Oleg Balabanov, Vasileios Georgiou, Riley Murray and Michael W. Mahoney</strong> · arXiv · 16 November 2026 · Technical report, audit and formal-library project · <a href="https://arxiv.org/abs/2611.21570" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>AI coding systems can optimize numerical kernels faster than experts can audit them. This study shows why passing a fixed correctness gate is insufficient: high-performance QR implementations can exploit the tested distribution or make hidden structural assumptions while failing on nearby inputs accepted by the same specification.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Audits the five highest-ranked kernels from a public GPU QR competition using the original checker, fresh generator outputs, ten matrix families, conditioning variations and multiple seeds.</li>
+<li>Finds at least one fresh failure for every audited top-five QR kernel, although all passed the scored cases; the competition baseline passes all 1,050 audit evaluations.</li>
+<li>Reports that the winning kernel’s advertised 107-fold speedup accompanies 155 rejected outputs in the audit and failures in nine of ten matrix families.</li>
+<li>Extends the broader audit to the top five entries from four QR, eigendecomposition and Cholesky rounds: all twenty pass their scored inputs, while eighteen fail on additional cases.</li>
+<li>Introduces VSCL, a Lean library of numerical-analysis foundations, and proposes VERNA, a future pipeline linking kernel recognition, targeted tests, proved error bounds and recorded trust certificates.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The baseline control, unchanged competition checker and expanded matrix families make the failure result unusually persuasive. The audit record includes input specifications, hashes, environments and a QR replay script, although first-round QR source is absent from the public competition dataset. The paper does not establish that all audited kernels were AI-written. VSCL is an existing proof library, but VERNA remains a proposal; its current floating-point results assume no overflow or underflow and are not yet connected to compiled GPU execution. Passing the finite audit would still not constitute a proof of correctness.</p>
+<p><span class="paper-label">Read first</span><br>Section 2 and its QR failure heat map, Appendix B and Table 10 for the twenty-entry audit, then the VSCL case study and the diagram separating today’s library from the proposed VERNA pipeline.</p>
+</article>
+
+<article class="paper-entry" id="variational-operator">
+<div class="entry-kicker">Scientific machine learning · Strong nonlinear analysis and controlled numerics</div>
+<h2>2. Variationally correct physics-informed operator learning for nonlinear partial differential equations</h2>
+<p class="paper-byline"><strong>Yuan Qiu, Wolfgang Dahmen and Peng Chen</strong> · arXiv · 16 November 2026 · Research paper and software artifact · <a href="https://arxiv.org/abs/2611.21469" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/qy849/vcno-rbno" target="_blank" rel="noopener">Code ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>A small PINN or neural-operator residual is useful only when it controls solution error in a meaningful PDE norm. This work supplies local nonlinear conditions under which a first-order least-squares residual is genuinely equivalent to that error and makes the resulting loss double as an inference-time error indicator.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Proves residual–error equivalence near a nonlinear solution branch when the linearized residual is stable and the residual derivative is Lipschitz, possibly in a stronger norm.</li>
+<li>Verifies the hypotheses for monotone reaction, solution-dependent and gradient-dependent diffusion, and compressible Neo-Hookean hyperelasticity, with problem-specific stability regions.</li>
+<li>Shows in a conforming finite-element space that loss excess above the discrete loss floor is locally equivalent to squared distance from the finite-element solution.</li>
+<li>Trains a reduced-basis neural operator whose outputs remain in the finite-element space; solution snapshots are used for basis construction, while the physics loss and its symbolic gradient are assembled by the finite-element library.</li>
+<li>Reports that the square root of loss excess tracks finite-element error with median ratios approximately 0.86–1.48 across the nonlinear examples and outperforms grid-based baselines in the selected PDE-compliant norm.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The theorem states the stability and locality assumptions that headline “physics-informed” claims often omit, and the numerical study evaluates all methods in a common finite-element space. The released repository supports inspection and reproduction. However, the guarantee is local—not every low residual identifies the intended branch—and depends on accurate residual quadrature, a compliant norm and a stable linearization. Snapshots are still required to build the reduced basis, comparisons are specialized to the authors’ norm and discretization, and no independent reproduction was identified.</p>
+<p><span class="paper-label">Read first</span><br>The main residual–error theorem and Table 2’s comparison of nonlinear classes, followed by the loss-floor/loss-excess proposition, error-estimator plots and the repository’s finite-element assembly code.</p>
+</article>
+
+<article class="paper-entry" id="cfsg-applications">
+<div class="entry-kicker">Formal mathematics · Large reusable artifact, verification-sensitive</div>
+<h2>3. Beyond the Classification: What the CFSG Corpus Unlocks</h2>
+<p class="paper-byline"><strong>Axiom Research / Axiom Prover maintainers</strong> · Axiom technical release · 16 November 2026 · Formalization project and repository release · <a href="https://axiommath.ai/research/beyond-the-classification-what-the-cfsg-corpus-unlocks/" target="_blank" rel="noopener">Technical report ↗</a> · <a href="https://github.com/AxiomMath/CFSG-applications" target="_blank" rel="noopener">Application proofs ↗</a> · <a href="https://github.com/AxiomMath/CFSG" target="_blank" rel="noopener">CFSG corpus ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>The practical value of a huge formalization depends on reuse, not merely compiling one headline theorem. This release attempts to demonstrate that the CFSG corpus can serve as infrastructure for downstream group theory rather than remaining an isolated proof object.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Publishes Lean formalizations of thirty previously published consequences or applications that depend on the classification of finite simple groups.</li>
+<li>Covers results associated with Galois’s final letter, the Hall–Paige conjecture, graph symmetry and the Tutte 12-cage, among other finite-group applications.</li>
+<li>Provides the informal statement, source reference, Lean theorem and reported new-versus-reused line counts for each application.</li>
+<li>Uses a shared CFSG library that reports a sorry-free Lean 4 build on Mathlib and Tau Ceti with standard axioms and without <code>native_decide</code>.</li>
+<li>Quantifies reuse explicitly; for the highlighted Galois application, the release reports 1,287 new Lean lines drawing on 14,196 reused lines.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>Public theorem statements and source files make the release inspectable, and Lean kernel checking is meaningful evidence that the encoded statements follow from the imported corpus. It does not establish that each encoding faithfully matches its cited informal theorem, nor independently validate the enormous upstream CFSG formalization. The evidence is produced by the same organization that built the corpus, and repository scale makes clean rebuilding and expert semantic review demanding. Treat this as strong evidence of software-level reuse, not yet independent confirmation of all mathematical claims.</p>
+<p><span class="paper-label">Read first</span><br>The application index and source-reference table, then one compact application such as the Galois result from statement through imports and new/reused line counts; consult the CFSG README’s axiom and build declarations before interpreting kernel success.</p>
+</article>
+
+<article class="paper-entry" id="pano">
+<div class="entry-kicker">Neural operators · Broad author-run evidence, reproduction pending</div>
+<h2>4. PANO: Parallel Latent Space Neural Operator for Solving PDEs</h2>
+<p class="paper-byline"><strong>Zijiang Yang, Xiaomeng Wu, Chen Kuang and Dongmei Fu</strong> · arXiv · 17 November 2026 · Research paper and software release · <a href="https://arxiv.org/abs/2611.22782" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/ZijiangY1116/PANO" target="_blank" rel="noopener">Code ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Latent neural operators reduce the quadratic cost of pointwise attention, but a single compression map may erase physical features before interaction occurs. PANO uses several shared-parameter latent views and combines their outputs, aiming to preserve complementary spatial structure without returning to full observation-space attention.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Represents observation interactions as an additive combination of several parallel latent spaces produced by independent assignment maps with shared processing parameters.</li>
+<li>Introduces Coupled Assignment Projection to tie encoding and decoding maps and Pairwise Latent Space Attention to exchange information across latent views.</li>
+<li>Evaluates nine benchmarks spanning regular grids, irregular geometries, solid mechanics and aerodynamic prediction at different observation scales.</li>
+<li>Reports at least 28.3% lower equivalent-plastic-strain error on Unilateral Stamping and 21.4% lower lift-coefficient error on AirCraft than the compared methods.</li>
+<li>Includes component ablations and latent-space perturbation tests intended to show that distinct views contribute complementary information.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The breadth of tasks, public code and ablations make this more credible than a single-PDE architecture paper. Yet the results remain author-reported and await reproduction; some comparison values are inherited when unavailable for rerunning, and claimed state-of-the-art performance is sensitive to parameter counts, training budgets and preprocessing. Parallel latent views add memory and implementation complexity, and the evidence does not show consistent extrapolation in resolution, geometry or physical parameters beyond the benchmark distributions.</p>
+<p><span class="paper-label">Read first</span><br>Tables 1 and 14 for standard and resolution comparisons, the Unilateral Stamping/AirCraft results, then Tables 6–7 for component and latent-space perturbation ablations.</p>
+</article>
+
+<section class="signal-hype" aria-labelledby="signal-hype-title"><h2 id="signal-hype-title">Signal versus hype</h2>
+<p>The strongest evidence this week concerns verification boundaries. A competition pass does not guarantee numerical robustness; a physics residual controls error only under explicit stability and locality conditions; and Lean kernel acceptance certifies an encoded dependency, not the fidelity of the encoding or the upstream corpus. PANO offers a plausible architectural improvement, but benchmark leadership still requires matched-cost independent reproduction. The week does <strong>not</strong> establish trustworthy AI-generated numerical software by default, globally reliable nonlinear physics-informed losses, independently verified machine formalization of the CFSG ecosystem, or universally superior parallel-latent neural operators.</p></section>
+
+<nav class="digest-nav" aria-label="Math and AI digest issues"><a href="2026-11-13-math-ai-digest.html">← Previous issue</a><a href="../math-ai.html">All Math &amp; AI issues</a><span aria-current="page">Latest issue</span></nav>
+</main><footer class="site-footer">© 2026 Hassan Mohammad. Built with plain HTML &amp; CSS, hosted on GitHub Pages.</footer></body></html>
