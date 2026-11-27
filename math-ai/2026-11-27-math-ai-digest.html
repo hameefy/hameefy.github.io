@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics &amp; AI Digest — 27 November 2026</title>
+<meta name="description" content="Math and AI digest: certified PDE solver outputs, exact equation and closed-form discovery, and trustworthy AI-assisted scientific-computing formalization.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="site-header"><div class="header-inner">
+<p class="site-name"><a href="../index.html">Hassan Mohammad</a></p>
+<nav class="site-nav" aria-label="Primary"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../cv.html">CV</a></li><li><a href="../people.html">People</a></li><li><a href="../news.html">News</a></li><li><a href="../math-ai.html" class="active">Math &amp; AI</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../artifacts.html">Artifacts</a></li><li><a href="../contact.html">Contact</a></li>
+</ul></nav></div></header>
+<main class="digest-article">
+<p class="eyebrow">Mathematics &amp; Artificial Intelligence · Issue 11</p>
+<h1>Certified PDE outputs, exact equation discovery and trustworthy scientific formalization</h1>
+<div class="article-meta">Published <time datetime="2026-11-27">27 November 2026</time> · Curated by Hassan Mohammad</div>
+<p class="coverage">Coverage: substantive releases from 20–26 November 2026. Three developments met the threshold. This was a focused week: the strongest work did not ask researchers to trust a model’s answer, but attached an independently checkable certificate, an exact recovered differential operator, or an explicit formal specification to the result.</p>
+
+<section class="reading-order" aria-labelledby="reading-order-title"><h2 id="reading-order-title">Reading order</h2><ol>
+<li><a href="#pde-certificates">Verifying the Outputs of PDE Solvers</a> — strongest controlled verification result.</li>
+<li><a href="#vitrify">Vitrify Exact Learning</a> — strongest symbolic–numeric method and benchmark result.</li>
+<li><a href="#scientific-autoformalization">AI-Assisted Auto-formalization for Trustworthy Scientific Computing</a> — most useful failure analysis for formal scientific software.</li>
+</ol></section>
+
+<article class="paper-entry" id="pde-certificates">
+<div class="entry-kicker">PDE verification · Strong controlled result, narrow physical setting · Read first</div>
+<h2>1. Verifying the Outputs of PDE Solvers: From Finite Elements to Neural Surrogates</h2>
+<p class="paper-byline"><strong>Konstantinos Dovelos</strong> · arXiv · 23 November 2026 · Research paper and certificate-based verification method · <a href="https://arxiv.org/abs/2611.31211" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Classical finite-element codes, AI-written solvers and neural surrogates can all return plausible fields while violating the stated PDE. This work makes trust a separate computation: a small checker combines an admissible potential and an exactly charge-conserving current to bound the error in a clinically relevant impedance output.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Builds an independent certificate for a quasi-static cardiac pulsed-field-ablation model, separating solver generation from verification against the written PDE specification.</li>
+<li>Introduces five plausible bugs into a correct finite-element implementation; every variant converges and passes grid-refinement checks, including one only about 0.2% from the reference impedance, but all five are rejected by the certificate.</li>
+<li>Tests three LLM-written solvers: the checker certifies one to 0.1% and exposes another that reports convergence without solving the governing equation.</li>
+<li>Provides per-prediction bounds for reduced-basis neural surrogates: intervals are at most 0.0021% wide in distribution but widen to 0.3–25% outside the training range, revealing uncertainty that point-error summaries conceal.</li>
+<li>Shows that 90% conformal intervals cover none of fourteen out-of-distribution cases, while certificate intervals remain valid; untuned free-nodal Fourier neural operators yield valid but uninformative bounds.</li>
+<li>Demonstrates how energy-norm training and reduced-basis projection improve certificate sharpness, without turning a poor surrogate into a trustworthy predictor automatically.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The deliberately seeded bugs, common checker and contrast with conformal intervals make the negative result unusually clear. The guarantee is mathematical for the stated discretized model and any submitted field, but its usefulness depends on an energy-accurate approximation, a sufficiently resolved mesh and a correct specification. The experiments use one application, geometry and conductivity model; the certificate does not establish that this model is clinically adequate. No public implementation or independent replication was identified.</p>
+<p><span class="paper-label">Read first</span><br>The certificate-and-checker workflow, the five-bug table, the LLM-solver comparison and the in-distribution versus out-of-distribution interval table.</p>
+</article>
+
+<article class="paper-entry" id="vitrify">
+<div class="entry-kicker">Symbolic–numeric computation · Strong benchmark result with a restrictive model class</div>
+<h2>2. Vitrify Exact Learning: exact differential equations, changes of variable and closed forms from numerical data</h2>
+<p class="paper-byline"><strong>Benedict W. J. Irwin, Alexander Mathiasen and Tom Etminan</strong> · arXiv · 23 November 2026 · Research paper and exact-learning system · <a href="https://arxiv.org/abs/2611.30886" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Many scientific quantities are not well represented by a short elementary expression but do satisfy a low-order differential equation. Vitrify shifts symbolic discovery from searching expression trees to recovering an exact annihilating operator, allowing special-function and distributional closed forms to emerge from high-precision numerical values.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Assumes a target, possibly after a change of variable or density pushforward, is annihilated by a linear differential operator with polynomial coefficients and recovers the operator as a null vector of weak-form measurements.</li>
+<li>Uses integration against test functions rather than differentiating noisy observations, then rationalizes the numerical coefficients, tests the exact operator on held-out data against propagated noise and solves it symbolically.</li>
+<li>Reports exact recovery on 45 of 53 classic symbolic-regression targets, compared with 33 for the strongest reported alternative, and 108 of 120 AI Feynman targets, compared with 69.</li>
+<li>Reports 74.1% exact recovery on the SRBench Feynman set versus 55.8% for the best reported comparator.</li>
+<li>Includes 132 special-function targets generated after the implementation was frozen; Vitrify recovers 50, compared with 23 for the strongest reported alternative.</li>
+<li>Calibrates false discoveries using random-number controls and tests seed-unseen distribution draws, strengthening the case that recovered operators are not merely overfit identities.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The weak formulation, exact-coefficient recovery, held-out residual check and code-freeze benchmark are strong design choices. The method nevertheless assumes D-finite or related structure after a limited transformation library; multivariate noise, sparse samples and operator order above four are reported failure regimes. Benchmark wins remain author-reported, and an exact-looking operator can still be misleading if the noise model or held-out sample understates error. No clearly documented public implementation or independent reproduction was identified.</p>
+<p><span class="paper-label">Read first</span><br>The three-stage recovery procedure, then Supplementary Tables S1, S2, S4, S12 and S16—especially the random-number calibration and the post-freeze special-function benchmark.</p>
+</article>
+
+<article class="paper-entry" id="scientific-autoformalization">
+<div class="entry-kicker">Formal scientific software · Strong qualitative failure analysis, limited quantitative generality</div>
+<h2>3. AI-Assisted Auto-formalization for Trustworthy Scientific Computing: Case Studies and Lessons Learned</h2>
+<p class="paper-byline"><strong>Mohit Tekriwal, Het Mankad, Naifeng Zhang, Keita Teranishi, Sahil Bhola, Daisuke Uchida, Jean-Baptiste Jeannin, Franz Franchetti, Karthik Duraisamy, Jeffrey Vetter and Yohann Dudouit</strong> · arXiv; accepted at WAVE 2027 · 23 November 2026, revised 24 November 2026 · Case-study paper and technical report · <a href="https://arxiv.org/abs/2611.31033" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Trustworthy scientific software needs proofs that connect mathematical algorithms, floating-point behavior, data layouts and executable implementations. This study examines AI assistance across those layers and finds that the hard part is usually not filling a local proof hole but choosing a faithful formal architecture.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Studies autoformalization across Krylov and stationary iterative solvers, floating-point reductions, stencil computations and refinement links between algorithms and implementations.</li>
+<li>Separates recurring failures in syntax and theorem retrieval from deeper specification drift, missing invariants and unsuitable abstraction boundaries.</li>
+<li>Finds compiler feedback useful for elaboration and local proof repair, while existing formal libraries help discharge standard obligations once the statement and architecture are fixed.</li>
+<li>Identifies explicit semantic contracts supplied by scientific-computing experts as the most important intervention for improving formalization reliability.</li>
+<li>Develops a cross-layer taxonomy and workflow for reusing proof patterns across mathematical, numerical and implementation levels.</li>
+<li>Concludes that current agents can act as local proof engineers but remain unreliable designers of the overall formal specification and refinement structure.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The value is diagnostic rather than a headline success rate: the cases expose where compiler-guided agents help and where expert specification remains indispensable. The study is limited in scale, uses author-controlled workflows and does not establish general performance across provers, models or scientific codes. Kernel-checked completion would certify the encoded theorem, not the faithfulness of the model or implementation contract. No public artifact or independent validation was identified.</p>
+<p><span class="paper-label">Read first</span><br>Table 1’s cross-layer case-study map, Figure 1’s workflow and the failure taxonomy, followed by the intervention showing how an explicit semantic contract changes the agent’s behavior.</p>
+</article>
+
+<section class="signal-hype" aria-labelledby="signal-hype-title"><h2 id="signal-hype-title">Signal versus hype</h2>
+<p>The durable signal is verification at the interface between learned or generated artifacts and mathematics. Independent PDE certificates can reveal failures that convergence checks and conformal intervals miss; exact operator recovery can expand symbolic discovery beyond elementary expressions; and formal agents improve when experts state semantic contracts explicitly. The evidence does <strong>not</strong> show that arbitrary PDE outputs are cheaply certifiable, that Vitrify covers functions outside its structural class, or that AI can autonomously design faithful end-to-end formal specifications for scientific software.</p></section>
+
+<nav class="digest-nav" aria-label="Math and AI digest issues"><a href="2026-11-20-math-ai-digest.html">← Previous issue</a><a href="../math-ai.html">All Math &amp; AI issues</a><span aria-current="page">Latest issue</span></nav>
+</main><footer class="site-footer">© 2026 Hassan Mohammad. Built with plain HTML &amp; CSS, hosted on GitHub Pages.</footer></body></html>
