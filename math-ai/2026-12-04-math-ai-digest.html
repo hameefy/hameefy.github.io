@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics &amp; AI Digest — 4 December 2026</title>
+<meta name="description" content="Math and AI digest: deterministic operator-network approximation and conservation theory, plus causal tests of selective reuse in continual scientific operator learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="site-header"><div class="header-inner">
+<p class="site-name"><a href="../index.html">Hassan Mohammad</a></p>
+<nav class="site-nav" aria-label="Primary"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../cv.html">CV</a></li><li><a href="../people.html">People</a></li><li><a href="../news.html">News</a></li><li><a href="../math-ai.html" class="active">Math &amp; AI</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../artifacts.html">Artifacts</a></li><li><a href="../contact.html">Contact</a></li>
+</ul></nav></div></header>
+<main class="digest-article">
+<p class="eyebrow">Mathematics &amp; Artificial Intelligence · Issue 12</p>
+<h1>Deterministic operator learning and causal tests of scientific reuse</h1>
+<div class="article-meta">Published <time datetime="2026-12-04">4 December 2026</time> · Curated by Hassan Mohammad</div>
+<p class="coverage">Coverage: substantive releases from 27 November–3 December 2026. Two developments met the threshold. This was a narrow but useful week for operator learning: one paper replaces nonconvex hidden-feature training with analyzable deterministic approximation and exact conservation, while the other tests transfer claims by removing individual source tasks and reporting where frozen reuse loses to scratch training.</p>
+
+<section class="reading-order" aria-labelledby="reading-order-title"><h2 id="reading-order-title">Reading order</h2><ol>
+<li><a href="#detonet">Deterministic Operator Networks</a> — strongest mathematical and numerical-analysis contribution.</li>
+<li><a href="#opus">OPUS</a> — strongest controlled evidence about selective reuse and its limits.</li>
+</ol></section>
+
+<article class="paper-entry" id="detonet">
+<div class="entry-kicker">Operator learning · Strong theory with small controlled numerics · Read first</div>
+<h2>1. Deterministic Operator Networks: Approximation Rates and Locally Conservative Operator Learning</h2>
+<p class="paper-byline"><strong>Young Ju Lee and Youngkyu Lee</strong> · arXiv · 27 November 2026 · Numerical-analysis research paper · <a href="https://arxiv.org/abs/2611.37001" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Neural-operator accuracy is usually entangled with nonconvex training, stochastic initialization and physical-constraint penalties. DetONet instead fixes quasi-uniform ReLU<sup>k</sup> trunk and branch features, learns only a linear readout and adds an affine correction that enforces local mass balance exactly. This turns part of operator learning back into a conventional approximation-and-least-squares problem.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Defines a DeepONet-type architecture with deterministic quasi-uniform features and a linear least-squares readout, eliminating gradient-based optimization of hidden parameters.</li>
+<li>Separates unavoidable input-encoding error from network approximation error and proves trunk and branch convergence rates in neuron counts; the orthogonal-projection construction has stability constant one.</li>
+<li>Shows explicitly that finite-dimensional encoding creates an irreducible error floor whenever distinct inputs share the same code but produce different solutions.</li>
+<li>Introduces an affine constraint layer that preserves convex quadratic training and enforces cellwise conservation for every input, including mixed Dirichlet–Neumann Darcy problems under the stated stabilization assumptions.</li>
+<li>Provides residual-based training without solution snapshots and a computable error certificate tied to the underlying variational formulation.</li>
+<li>Reports conservation defects at round-off scale—at most 4.2×10<sup>−12</sup> over trained models—versus mean defect 6.3×10<sup>−1</sup> without the layer; residual and data training differ by only 0.02% in the reported experiment.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The approximation theorem, exact-conservation proposition and fixed-mesh stability analysis make this stronger than an architecture-only paper, and the experiments check predicted slopes rather than merely reporting test error. However, the constructive theory uses continuous orthogonal projections; empirical least squares still requires sampling and conditioning assumptions. Conservation-layer stability assumes a fixed auxiliary mesh and a uniformly bounded projection norm that is examined numerically rather than proved in full generality. The numerical evidence is limited to controlled Darcy-flow examples and a discrete 128×128 reference operator. Exact balance alone does not guarantee the constitutive law or convergence to the correct PDE solution. No public code or independent replication was identified.</p>
+<p><span class="paper-label">Read first</span><br>Theorem 3.5 and Equation 8 for the approximation rate and encoding floor, then Proposition 4.7 and Theorem 4.9 for exact conservation and fixed-mesh stability; finish with Section 5.3 and Tables 4–5 for the numerical rate and stability checks.</p>
+</article>
+
+<article class="paper-entry" id="opus">
+<div class="entry-kicker">Continual scientific learning · Strong paired ablations, limited external validity</div>
+<h2>2. OPUS: Selective reuse in continual learning of scientific field operators</h2>
+<p class="paper-byline"><strong>Samrendra Roy, Yoon Pyo Lee, Kazuma Kobayashi, Jay Phil Yoo, Souvik Chakraborty and Syed Bahauddin Alam</strong> · arXiv · 29 November 2026 · Research paper and continual operator-learning system · <a href="https://arxiv.org/abs/2611.39817" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>A reusable scientific foundation model should exploit relevant prior physics without importing irrelevant structure. OPUS treats reuse as a testable causal question: freeze a sequential library of operator blocks, remove one source at a time, refit the router on the same few examples and observe whether target error changes.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Builds a seven-stage operator library that freezes earlier stems and spectral, flux and reaction blocks while appending two to four trainable blocks for each newly enrolled task.</li>
+<li>Uses disjoint support and query trajectories and paired source-removal interventions to distinguish dependence on a related prior task from generic library capacity.</li>
+<li>On Wave-Gauss with three labeled examples, reports 16.63% mean relative L<sup>2</sup> error versus 36.49% for scratch training across 32 paired draws, with the inherited library winning every draw.</li>
+<li>Removing the related Wave-Layer source raises Wave-Gauss error by 28.47 percentage points, while removing Darcy changes it by −0.06 points; the analogous Acoustic-Inclusions removal raises Acoustic-Mazes error by 32.50 points.</li>
+<li>Tests separate higher-resolution architectures on multi-physics grids, global reanalysis, ocean anomalies and roughly 180,000-node AirfRANS meshes rather than extrapolating the small-grid result without qualification.</li>
+<li>Reports boundary cases openly: at full data, scratch models are marginally better on four of seven small-grid tasks, and scratch GINO beats frozen reuse on the 200-case airfoil velocity task.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The fixed checkpoints, identical supports, paired bootstrap intervals, irrelevant-source controls and explicit scratch comparisons give credible evidence of source-specific reuse for two closely related task pairs. The broader claim is much weaker. The seven-task library uses a single seed, the strongest intervention results are near-transfer within wave and acoustic families, and the higher-resolution studies use different architectures. Exact replay follows from stored routes and frozen blocks rather than learned resistance to forgetting. The sequential comparison lacks equal-memory continual baselines; scratch wins all reported unseen-family V4 transfer rows. Processed data are available only on request, while implementation, scripts and checkpoints are promised upon publication rather than currently released. No independent validation exists.</p>
+<p><span class="paper-label">Read first</span><br>Figure 2 and its paired confidence intervals, Table 1’s full-data and retention results, then Table 2 and Supplementary Tables S2–S3; read the limitations and data/code-availability paragraphs before interpreting “unified simulation.”</p>
+</article>
+
+<section class="signal-hype" aria-labelledby="signal-hype-title"><h2 id="signal-hype-title">Signal versus hype</h2>
+<p>The durable signal is methodological restraint. DetONet shows that operator learning can be designed around explicit approximation rates, an encoding floor and exactly enforced discrete conservation. OPUS shows that reuse should be tested through interventions, not inferred from attention weights or aggregate benchmark gains. The evidence does <strong>not</strong> establish that deterministic features outperform trained neural operators on broad production workloads, that conservation alone guarantees physical correctness, or that a frozen operator library transfers reliably across distant physics families. In the regimes tested, additional data often erase the reuse advantage and scratch training can still win.</p></section>
+
+<nav class="digest-nav" aria-label="Math and AI digest issues"><a href="2026-11-27-math-ai-digest.html">← Previous issue</a><a href="../math-ai.html">All Math &amp; AI issues</a><span aria-current="page">Latest issue</span></nav>
+</main><footer class="site-footer">© 2026 Hassan Mohammad. Built with plain HTML &amp; CSS, hosted on GitHub Pages.</footer></body></html>
