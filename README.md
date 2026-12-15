@@ -9,13 +9,13 @@ expanded academic structure (Home, Publications, People, News, Math & AI, Projec
 ```
 index.html          Home — bio, positions, education, service
 cv.html             Public CV (one self-contained page exported from Claude Design; no PDF)
-publications.html   All 38 published papers (2015–2026) plus accepted and under-review manuscripts
+publications.html   All 39 published papers (2015–2026) plus accepted and under-review manuscripts
 people.html         Students supervised, examinerships, collaborators
 news.html           Index of the Computational Mathematics Research Digest
 news/               Permanent pages for individual weekly digest issues
 math-ai.html         Index of the weekly Mathematics & Artificial Intelligence Digest
 math-ai/             Permanent Math & AI issues plus the reusable issue template
-projects.html       CVCode, CodeLaTeX, claude-latex-skill, outreach/video content, AI-tools workshop
+projects.html       CVCode, CodeLaTeX, claude-latex-skill, HMarkdown, outreach/video content, AI-tools workshop
 artifacts.html      Interactive Claude artifacts
 publishers-ai-policy.html  Publishers' AI-policy decks (decks/ holds the PDFs)
 contact.html        Emails, offices, ORCID/Scopus/WoS/Scholar, social links
