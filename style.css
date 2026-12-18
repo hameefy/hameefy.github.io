@@ -253,11 +253,27 @@ p { margin: 0 0 1.15rem; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 0 0 0.6rem;
-  line-height: 1.7;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  line-height: 1.5;
 }
 
-.hero-tagline span { color: var(--accent); }
+.hero-tagline li { white-space: nowrap; }
+
+.hero-tagline li::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 0.5rem 0.15rem 0;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
 
 .hero-formula {
   font-family: var(--serif);
@@ -661,6 +677,7 @@ footer.site-footer a { color: var(--text-faint); }
   .hero-xstar { right: 38px; bottom: 42px; }
   .hero-logo { max-width: 15rem; margin: 0 auto; }
   .hero-bar { margin: 1rem auto 0.8rem; }
+  .hero-tagline { justify-content: center; }
   .digest-article h1 { font-size: 1.65rem; }
   .digest-nav { flex-direction: column; }
 }
