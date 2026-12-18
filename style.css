@@ -252,7 +252,7 @@ p { margin: 0 0 1.15rem; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 0 0 0.75rem;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -273,15 +273,6 @@ p { margin: 0 0 1.15rem; }
   background: var(--accent);
   vertical-align: middle;
 }
-
-.hero-formula {
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  color: var(--text-faint);
-  margin: 0;
-}
-
-.hero-formula sub { font-size: 0.7em; }
 
 @keyframes hero-orbit { to { transform: rotate(360deg); } }
 
