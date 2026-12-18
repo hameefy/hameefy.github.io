@@ -191,24 +191,44 @@ p { margin: 0 0 1.15rem; }
   background: var(--bg-panel);
 }
 
-/* A single point orbiting the portrait on the dashed level set. */
+/* A single point orbiting the portrait, with a visible track and a fading trail. */
 .hero-orbit {
   position: absolute;
   inset: 34px;
   border-radius: 50%;
-  animation: hero-orbit 22s linear infinite;
+  border: 1.5px solid #7a2e2e47;
+  animation: hero-orbit 14s linear infinite;
+}
+
+/* Trail: a comet tail behind the point, fading over the last quarter turn. */
+.hero-orbit::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 270deg, #7a2e2e00 270deg, var(--accent) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+  opacity: 0.85;
 }
 
 .hero-orbit span {
   position: absolute;
-  top: -5px;
+  top: -8px;
   left: 50%;
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px #a9575733;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 4px #7a2e2e40, 0 0 14px 4px #7a2e2e8c;
+  animation: hero-orbit-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hero-orbit-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px #7a2e2e40, 0 0 14px 4px #7a2e2e8c; }
+  50%      { box-shadow: 0 0 0 7px #7a2e2e26, 0 0 20px 7px #7a2e2ea6; }
 }
 
 .hero-xstar {
