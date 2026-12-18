@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics &amp; AI Digest — 18 December 2026</title>
+<meta name="description" content="Math and AI digest: certificate-oriented verification of numerical schemes, agent-written tapeless adjoints, and differentiable discrete-loss inversion in solid mechanics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="site-header"><div class="header-inner">
+<p class="site-name"><a href="../index.html">Hassan Mohammad</a></p>
+<nav class="site-nav" aria-label="Primary"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../cv.html">CV</a></li><li><a href="../people.html">People</a></li><li><a href="../news.html">News</a></li><li><a href="../math-ai.html" class="active">Math &amp; AI</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../artifacts.html">Artifacts</a></li><li><a href="../contact.html">Contact</a></li>
+</ul></nav></div></header>
+<main class="digest-article">
+<p class="eyebrow">Mathematics &amp; Artificial Intelligence · Issue 14</p>
+<h1>Certified numerical claims, agent-written adjoints and discrete-loss inversion</h1>
+<div class="article-meta">Published <time datetime="2026-12-18">18 December 2026</time> · Curated by Hassan Mohammad</div>
+<p class="coverage">Coverage: substantive releases from 11–17 December 2026. Three developments met the threshold. The strongest signal is a move from plausible numerical output toward explicit contracts, independently checked witnesses and inspectable generated code. The evidence is useful but bounded: formal coverage remains partial, agent tests do not prove all execution paths, and the inverse-mechanics study uses synthetic data without a released implementation.</p>
+
+<section class="reading-order" aria-labelledby="reading-order-title"><h2 id="reading-order-title">Reading order</h2><ol>
+<li><a href="#numspec">Specifying and Verifying Properties of Numerical Schemes</a> — strongest verification contribution; read for its exact semantics, vacuity controls and sharp Rusanov result.</li>
+<li><a href="#tapeless-adjoints">Agent-written tapeless adjoints</a> — strongest scientific-code-generation study; unusually careful hidden tests, maintenance mutations and performance accounting.</li>
+<li><a href="#odil-solid-mechanics">Solving inverse problems in solid mechanics by optimizing a discrete loss</a> — credible differentiable-programming design, but with synthetic benchmarks and no identified public code.</li>
+</ol></section>
+
+<article class="paper-entry" id="numspec">
+<div class="entry-kicker">Numerical verification · Strong method and open artifacts, partial formal coverage · Read first</div>
+<h2>1. Specifying and Verifying Properties of Numerical Schemes</h2>
+<p class="paper-byline"><strong>Aditya Rastogi</strong> · arXiv · 16 December 2026 · Research paper and open verification tool · <a href="https://arxiv.org/abs/2612.27144" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/thunderInfy/verifier-physics" target="_blank" rel="noopener">Repository ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Numerical-analysis claims often hide choices about quantified inputs, CFL domains, representations and undefined expressions. NumSpec turns those choices into explicit templates and reports only what its exact checks logically establish. That is valuable both for auditing literature and for building safer evaluation layers around AI-generated schemes.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Defines 47 claim templates for numerical schemes, reconstructions and iterated updates, with explicit quantifiers, parameters, admissible domains and logical relationships between each check and the target property.</li>
+<li>Uses exact rational arithmetic and distinguishes <em>VERIFIED</em>, <em>REFUTED</em>, <em>NOT_REFUTED</em>, <em>UNKNOWN</em> and <em>MALFORMED</em>; universal claims require a nonempty admissible domain, preventing vacuous success.</li>
+<li>Proves that the local-speed Rusanov update for Burgers’ equation is componentwise monotone exactly when the CFL bound is at most 1/3; Lean checks the 32-cell cover, polynomial branches and sharp counterexample.</li>
+<li>Compares 486 generated cases with Z3 and cvc5: 428 verdicts agreed, one solver result supported only a weaker statement and 57 comparisons were inconclusive; no decided solver result contradicted the checker.</li>
+<li>Audits 63 selected published claims under recorded interpretations, with 56 agreements, three discrepancies and four open cases; discrepancies expose an unstated CFL bound, conflicting SSP coefficients and representation dependence.</li>
+<li>Releases an MIT-licensed Python/Lean repository with specifications, benchmarks, tests and documentation describing which certificates are trusted and which conclusions remain outside Lean.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The exact witnesses, solver comparison, 30 vacuity and undefined-expression controls, published-claim audit and selected Lean proofs are substantially stronger than testing a few floating-point trajectories. The paper also preserves the original pre-fix results after nine malformed entropy cases exposed an encoder error. Coverage remains narrow: most checks concern one-dimensional scalar conservation laws and local stencils; only a subset of positive and negative verdicts is replayed in Lean; exact-real verification does not include floating-point rounding; and the checker, statement generator and logical-relation table remain part of the trusted computing base. The literature audit depends on the author’s interpretations and is not an estimate of published error rates. No independent reproduction was identified.</p>
+<p><span class="paper-label">Read first</span><br>Section 3.1 and Table 1 for the necessary/sufficient/equivalent verdict logic; Proposition 1 and Section 4.3 for the sharp 1/3 Rusanov bound and Lean theorems; then Sections 5.2–5.4 for the vacuity controls, proof-coverage audit and three literature discrepancies. In the repository, start with <code>docs/schemes.md</code> and <code>lean/</code>.</p>
+</article>
+
+<article class="paper-entry" id="tapeless-adjoints">
+<div class="entry-kicker">Scientific code generation · Strong author-run evidence and open implementation, verification-sensitive</div>
+<h2>2. Agent-written tapeless adjoints: a rule-constrained writer–reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA</h2>
+<p class="paper-byline"><strong>Andrew Green, Carolyn Devereux, Raimund Kirner and Uwe Naumann</strong> · arXiv · 16 December 2026 · Research paper and open C++20/CUDA software · <a href="https://arxiv.org/abs/2612.26419" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/greandrew/tad" target="_blank" rel="noopener">Repository ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Reverse-mode derivatives are essential for inverse problems and optimization, but tapes can be memory-heavy and handwritten adjoints are difficult to maintain. This work constrains coding agents with an explicit adjoint discipline, separates generation from review, and places acceptance under an external numerical harness—an architecture directly relevant to trustworthy automation of scientific software.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Introduces a header-only tapeless C++20/CUDA representation in which forward and reverse assignments share expression text, with nine rules governing single assignment, control flow, overwritten values, passive quantities and device semantics.</li>
+<li>Uses separate writer and reviewer sessions plus an external harness covering finite differences, tangent–adjoint consistency, execution contracts, host/device consistency, blinded tasks and experimenter-written hidden tests.</li>
+<li>Reports 264 runs: 224 derivations across seven GradBench functions, five classical numerical kernels and twelve MAGRATHEA functions, plus 20 maintenance re-derivations and 20 component-ablation runs; every target ultimately received a verified adjoint.</li>
+<li>No complete-procedure run produced a false success under the available harness and hidden tests. The reviewer found a non-finite retry-path defect missed by numerical tests, while source-dependency tracking detected all 63 computation-changing maintenance mutations.</li>
+<li>For the planetary-interior application, the complete likelihood and gradient cost 1.54–1.78 primal solves. A profiled Stage-A case used 3.55 MB peak heap versus a 442 MB CoDiPack tape, although those are not identical memory measures.</li>
+<li>Documents the trade-off: nested calls recompute forward work, and loop-heavy CUDA adjoints cost 9.9–30.2 times the primal, versus 1.7–2.9 times for straight-line kernels.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The preregistered-style protocol, path blinding, hidden tests, matched builds, mutation study, ablations and public repository make this one of the more serious agentic scientific-coding evaluations. The result is not a proof of derivative correctness over all inputs or branches. Writer and reviewer used the same model, path blinding cannot exclude training exposure, and the protocol evolved through four instruction layers after failures were observed. The ablation evidence is also weaker than the headline reliability: all reduced Tier-B variants passed only five functions, and retrospective first-round comparisons do not simulate a clean no-reviewer workflow. The Enzyme failures reported here are configuration-specific, not a general comparison. Reproduction requires the named agent environment and inference budget; no independent replication was identified.</p>
+<p><span class="paper-label">Read first</span><br>Sections 4.2–4.3 for the nine construction rules and verification protocol; Tables 16 and 23 for maintenance mutations and ablations; Section 8.1 for the recomputation and memory trade-off; then inspect <code>DESIGN.md</code>, <code>PROMPTS.md</code>, <code>study/</code> and <code>tools/check_stale.py</code> in the repository.</p>
+</article>
+
+<article class="paper-entry" id="odil-solid-mechanics">
+<div class="entry-kicker">Differentiable scientific computing · Credible numerical study, limited reproducibility</div>
+<h2>3. Solving inverse problems in solid mechanics using isogeometric and immersed discretizations by optimizing a discrete loss</h2>
+<p class="paper-byline"><strong>Margarita Chasapi, Lucas Amoudruz and Petros Koumoutsakos</strong> · arXiv · 11 December 2026 · Research paper · <a href="https://arxiv.org/abs/2612.18800" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Rather than replacing a mechanics solver with a neural network, the method differentiates through an established high-order discretization and jointly optimizes the discrete state and unknown parameters. This retains the numerical structure of B-spline, finite-element and immersed methods while using automatic differentiation and machine-learning optimizers for inverse problems.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Casts inverse linear elliptic problems as minimization of a loss combining the assembled discrete PDE residual with measurement misfit, differentiating the state and physical parameters in PyTorch.</li>
+<li>Supports single- and conforming multi-patch B-spline spaces plus immersed level-set geometries on Cartesian background meshes with high-order cut-cell quadrature and diagonal stiffness scaling.</li>
+<li>Introduces a nested B-spline decomposition based on knot refinement; on the quarter-cylinder reconstruction, four levels reduce error by about one order of magnitude and cut the reported CPU time from roughly 8.5 to 2 minutes under different optimization schedules and mesh sizes.</li>
+<li>Tests unknown Dirichlet data, sparse field reconstruction and Young’s-modulus identification on two- and three-dimensional Poisson and linear-elasticity problems with synthetic Gaussian-noise perturbations.</li>
+<li>For a two-dimensional plate with noise magnitude 0.1, reports displacement and modulus errors of order 10<sup>−3</sup> in about 40 seconds; the immersed three-dimensional gyroid demonstrates parameter recovery without a body-fitted volumetric mesh.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The examples span several discretizations and inverse targets, and the multilevel comparison is practically relevant. But all measurements are generated from the same discrete models used in reconstruction, so inverse-crime and model-mismatch questions remain. The study provides no matched PINN, PDE-constrained-optimization or adjoint baseline in its own experiments, and the 8.5-versus-2-minute comparison changes mesh size, optimizer schedule and epoch count as well as the representation. Hyperparameters such as loss weights are problem-specific, uncertainty is not quantified, and conditioning of general immersed high-order spaces is left open. No public implementation or independent validation was identified from the paper page.</p>
+<p><span class="paper-label">Read first</span><br>Equations 18–21 for the discrete loss and nested spline decomposition; Figures 7 and 15 for multilevel convergence; then Section 3.2.2 and Equation 43 for the immersed gyroid, parameter-dependent preconditioner and regularized material inversion.</p>
+</article>
+
+<section class="signal-hype" aria-labelledby="signal-hype-title"><h2 id="signal-hype-title">Signal versus hype</h2>
+<p>The durable signal is verification architecture. NumSpec shows how explicit domains, exact witnesses, vacuity checks and partial Lean replay can sharpen claims about numerical schemes. The adjoint study shows that coding agents are most useful when transformations are rule-constrained, outputs remain inspectable and acceptance is controlled by an independent harness. ODIL shows a complementary scientific-computing pattern: retain a mature discretization and differentiate the discrete residual instead of training a black-box surrogate. This week does <strong>not</strong> establish fully formal numerical software, universally reliable agent-generated derivatives or superiority of discrete-loss optimization over established inverse solvers. Formal coverage, floating-point behavior, distribution shift, experimental measurements and independent replications remain open.</p></section>
+
+<p class="editorial-note">Selection and commentary are editorial. Reported numerical results are claims made by the cited authors and are distinguished from independent validation.</p>
+<nav class="digest-nav" aria-label="Math and AI digest issues"><a href="2026-12-11-math-ai-digest.html">← Previous issue</a><a href="../math-ai.html">All Math &amp; AI issues</a><span aria-current="page">Latest issue</span></nav>
+</main><footer class="site-footer">© 2026 Hassan Mohammad. Built with plain HTML &amp; CSS, hosted on GitHub Pages.</footer></body></html>
