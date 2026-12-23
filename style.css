@@ -640,6 +640,119 @@ p { margin: 0 0 1.15rem; }
   padding-top: 0.15rem;
 }
 
+/* ---------------- Guide page (capcut-ai/) ---------------- */
+
+.guide h1 { font-size: 2rem; margin: 0 0 0.9rem; }
+.guide h2 { font-size: 1.4rem; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.guide h3 { font-size: 1.1rem; margin: 1.9rem 0 0.7rem; }
+.guide a { overflow-wrap: anywhere; }
+.guide li { margin-bottom: 0.4rem; }
+.guide ul, .guide ol { margin: 0 0 1.25rem; padding-left: 1.4rem; }
+
+.guide code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.08rem 0.35rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  margin-bottom: 2rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.lang-switch[hidden] { display: none; }
+
+.lang-switch button {
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.lang-switch button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+
+/* A #hausa link keeps the page header and language buttons in view. */
+.guide article { scroll-margin-top: 100vh; }
+
+.guide-note { color: var(--text-muted); }
+
+.guide-toc {
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1.1rem 1.35rem;
+  font-family: var(--sans);
+  font-size: 0.94rem;
+}
+.guide-toc ol { margin: 0; columns: 2; column-gap: 2rem; }
+.guide-toc li { break-inside: avoid; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.4rem; }
+.guide table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.93rem; line-height: 1.5; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.guide .nowrap { white-space: nowrap; }
+.guide th { color: var(--text-muted); font-weight: 600; border-bottom-color: var(--rule-strong); }
+
+.guide li.caution {
+  list-style: none;
+  margin: 1rem 0 0 -1.4rem;
+  padding: 0.9rem 1.15rem;
+  background: var(--bg-panel);
+  border-left: 3px solid var(--accent);
+}
+
+.guide ul.checklist { list-style: none; padding: 0; }
+.checklist label { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.3rem 0; cursor: pointer; }
+.checklist input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.35rem 0 0; accent-color: var(--accent); }
+
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.9rem 0 0.7rem; }
+.guide .prompt-head h3 { margin: 0; }
+
+.copy-btn {
+  flex: none;
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prompt {
+  max-height: 28rem;
+  overflow: auto;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prompt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.video-frame { max-width: 20rem; aspect-ratio: 9 / 16; margin: 0 0 2.25rem; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 3px; }
+
 /* ---------------- Notes / placeholders (visible editing aids) ---------------- */
 
 .editnote {
@@ -686,6 +799,8 @@ footer.site-footer a { color: var(--text-faint); }
   .hero-tagline { justify-content: center; }
   .digest-article h1 { font-size: 1.65rem; }
   .digest-nav { flex-direction: column; }
+  .guide h1 { font-size: 1.65rem; }
+  .guide-toc ol { columns: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
