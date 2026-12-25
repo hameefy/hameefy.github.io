@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics &amp; AI Digest — 25 December 2026</title>
+<meta name="description" content="Two studies test coding agents against hidden surrogate-model accuracy gates and compare local, scale-equivariant Euler rollouts with whole-frame neural baselines.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="site-header"><div class="header-inner">
+<p class="site-name"><a href="../index.html">Hassan Mohammad</a></p>
+<nav class="site-nav" aria-label="Primary"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../cv.html">CV</a></li><li><a href="../people.html">People</a></li><li><a href="../news.html">News</a></li><li><a href="../math-ai.html" class="active">Math &amp; AI</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../artifacts.html">Artifacts</a></li><li><a href="../contact.html">Contact</a></li>
+</ul></nav></div></header>
+<main class="digest-article">
+<p class="eyebrow">Mathematics &amp; Artificial Intelligence · Issue 15</p>
+<h1>Hidden tests for agent-built surrogates and local stencils for learned Euler solvers</h1>
+<div class="article-meta">Published <time datetime="2026-12-25">25 December 2026</time> · Curated by Hassan Mohammad</div>
+<p class="coverage">Coverage: new releases since the 18 December issue. This week’s best evidence comes from two controlled comparisons: what added tooling buys a surrogate-building agent, and what local, scale-aware updates buy a learned Euler solver. Neither result supports a blanket claim of autonomy or solver superiority.</p>
+<section class="reading-order" aria-labelledby="reading-order-title"><h2 id="reading-order-title">Reading order</h2><ol>
+<li><a href="#surrogate-harness">A harness for evaluating coding agents that build surrogate models</a> — Start here for an evaluation protocol you can adapt to your own simulator.</li>
+<li><a href="#para">PARA: Patch-based Adaptive multi-Resolution, time-Advancing and scale-equivariant neural hyperbolic PDE solver</a> — Read for a useful locality and scale prior, including informative rollout failures.</li>
+</ol></section>
+<article class="paper-entry" id="surrogate-harness">
+<div class="entry-kicker">Benchmark preprint and software · Strong evaluation design; narrow external validity</div>
+<h2>1. A harness for evaluating coding agents that build surrogate models</h2>
+<p class="paper-byline"><strong>Maxwell Bolt, Maurice Reimer and Ilias Bilionis</strong> · arXiv v1 · submitted 23 December 2026 (UTC); announced 24 December 2026 · <a href="https://arxiv.org/abs/2612.39727" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/PredictiveScienceLab/surrogate-agent-harness" target="_blank" rel="noopener">Harness, cases and results ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>A surrogate used inside an optimizer or uncertainty-quantification loop needs a delivery deadline and a task-specific accuracy check. This harness tests both on isolated runs, rather than grading code or letting the agent choose its own test data.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Uses Harn to specify which parts of the evaluation stay fixed: the task, time limit, session isolation, deliverable contract and hidden test grader. The installed tooling is the experimental variable.</li>
+<li>Repeats each of three tool configurations ten times on each of ten cases, from tabular regression and beam compliance to Darcy flow, Burgers and shallow water. Each case has its own acceptance gate.</li>
+<li>Reports 283 passes in 300 sessions: 94/100 bare, 92/100 guided and 97/100 with planning. These pooled counts do not establish a general ranking.</li>
+<li>Finds the clearest tooling effect on the deadline-sensitive autoinjector case: 7/10 bare, 5/10 guided and 10/10 planning. Elsewhere the arms differ by at most one pass per case.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The public repository contains the grader, case manifests, run records and scripts for regenerating reported tables; some Appendix B figures and training-set counts cannot be rebuilt from that repository alone. The three-arm design isolates tooling but uses one model and one coding agent; ten runs per cell and near-ceiling scores limit power. The study does not establish parity with a human expert, exclude exposure to familiar benchmarks in training, or test whether the fitted surrogates preserve decisions made by a downstream optimizer. No independent rerun was identified.</p>
+<p><span class="paper-label">Read first</span><br>Read §2.3 for the deliverable and grading contract, Table 2 and §4.3 for the across-case and autoinjector comparisons, then inspect evaluation/ and results/runs.csv.</p>
+</article>
+
+<article class="paper-entry" id="para">
+<div class="entry-kicker">Research preprint · Moderate-to-strong controlled experiments; code not verified</div>
+<h2>2. PARA: Patch-based Adaptive multi-Resolution, time-Advancing and scale-equivariant neural hyperbolic PDE solver</h2>
+<p class="paper-byline"><strong>Christopher Sven Olsson and Chi-Keung Tang</strong> · arXiv v1 · submitted 23 December 2026 (UTC); announced 24 December 2026 · <a href="https://arxiv.org/abs/2612.39386" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/ChristopherSven/PARA" target="_blank" rel="noopener">Author-linked code repository (empty at check) ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>A one-step hyperbolic update depends on a finite neighborhood. By using that neighborhood and Euler scaling explicitly, PARA offers a testable alternative to asking a whole-frame surrogate to learn which distant inputs to ignore.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul>
+<li>Represents the state as a tree of patches, collects each patch and its halo into a common stencil shape, and batches updates across resolution levels.</li>
+<li>Applies Euler scaling to express local updates in dimensionless units so that the same learned map can be reused across scales; halo-width tests relate saturation of accuracy gains to coverage of the physical domain of dependence.</li>
+<li>On the γ = 1.4 subset of The Well’s two-dimensional compressible Euler data, with one input frame and comparable parameter counts, the authors report U-Net one-step VRMSE of 0.0126 with patches versus 0.0366 whole-frame. Over frames 1–20 the corresponding means are 0.110 and 0.651.</li>
+<li>Shows why one-step gains are insufficient: for scOT, patching improves the one-step metric but raises mean VRMSE over frames 1–20 from 0.634 to 1.46 after three trajectories diverge.</li>
+<li>On one unseen Kelvin–Helmholtz setup, adaptive PARA reaches step-100 VRMSE 0.55 versus 0.97 for persistence and 3.19 for the whole-frame U-Net, using a DGSEM simulation as reference.</li>
+</ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The matched-data backbone comparisons, horizon-specific errors, halo ablation and per-trajectory diagnostics support the locality claim. They do not establish conservative or stable updates: a scale-normalized uniform U-Net rollout diverges on the fastest test trajectory at the original step size. The scope is periodic 2D Euler at one heat-capacity ratio plus one transferred flow; the CPU DGSEM versus neural timing is not a hardware- and accuracy-matched speed comparison. The Well data and configurations are available, but the author-linked PARA repository was empty when checked. No independent replication was identified.</p>
+<p><span class="paper-label">Read first</span><br>Read §3.1 for the scale normalization, Tables 1–2 and Appendix A.5.1 for one-step and trajectory-level errors, and §4.5 with Appendix A.7 for the transfer experiment and timing setup.</p>
+</article>
+<section class="signal-hype" aria-labelledby="signal-hype-title"><h2 id="signal-hype-title">Signal versus hype</h2><p>Both studies make useful progress by narrowing the task: hold the evaluation contract fixed when comparing agents, and restrict the input to a physically relevant neighborhood when learning a hyperbolic update. Neither establishes dependable autonomous scientific modeling. Hidden-set accuracy does not certify a surrogate in a new optimization regime, and Euler benchmark gains do not certify conservation, stability or a runtime advantage over mature solvers.</p></section>
+<p class="editorial-note">Selection and commentary are editorial. Reported numerical results are claims made by the cited authors and are distinguished from independent validation.</p>
+<nav class="digest-nav" aria-label="Math and AI digest issues"><a href="2026-12-18-math-ai-digest.html">← Previous issue</a><a href="../math-ai.html">All Math &amp; AI issues</a><span aria-current="page">Latest issue</span></nav>
+</main><footer class="site-footer">© 2026 Hassan Mohammad. Built with plain HTML &amp; CSS, hosted on GitHub Pages.</footer></body></html>
