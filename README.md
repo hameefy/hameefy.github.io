@@ -18,6 +18,7 @@ math-ai/             Permanent Math & AI issues plus the reusable issue template
 projects.html       CVCode, CodeLaTeX, claude-latex-skill, HMarkdown, outreach/video content, AI-tools workshop
 artifacts.html      Interactive Claude artifacts
 publishers-ai-policy.html  Publishers' AI-policy decks (decks/ holds the PDFs)
+capcut-ai/          CapCut AI film competition guide, English with a Hausa button (#hausa opens the Hausa guide)
 contact.html        Emails, offices, ORCID/Scopus/WoS/Scholar, social links
 style.css           All styling (one shared stylesheet)
 assets/hassan.jpg   Your portrait, cropped square from the uploaded photo
