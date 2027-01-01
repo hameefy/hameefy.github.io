@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics &amp; AI Digest — 1 January 2027</title>
+<meta name="description" content="Three papers isolate what learning adds to a two-grid solver, what gradients add to a GPU swarm, and what language models add to sparse equation discovery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="site-header"><div class="header-inner">
+<p class="site-name"><a href="../index.html">Hassan Mohammad</a></p>
+<nav class="site-nav" aria-label="Primary"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../cv.html">CV</a></li><li><a href="../people.html">People</a></li><li><a href="../news.html">News</a></li><li><a href="../math-ai.html" class="active">Math &amp; AI</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../artifacts.html">Artifacts</a></li><li><a href="../contact.html">Contact</a></li>
+</ul></nav></div></header>
+<main class="digest-article">
+<p class="eyebrow">Mathematics &amp; Artificial Intelligence · Issue 16</p>
+<h1>Learned coarse spaces, GPU inverse optimization and symbolic ODE recovery</h1>
+<div class="article-meta">Published <time datetime="2027-01-01">1 January 2027</time> · Curated by Hassan Mohammad</div>
+<p class="coverage">Coverage: new public releases since the 25 December issue. The week’s strongest evidence comes from separating components that are often tested together: coarse basis and coarse solve, global search and local refinement, and symbolic proposal and numerical fitting.</p>
+<section class="reading-order" aria-labelledby="reading-order-title"><h2 id="reading-order-title">Reading order</h2><ol><li><a href="#two-grid">Train the trunk, solve for the branch: a two-grid theory of deep-learning hybrid solvers for diffusion and wave problems</a> — For choosing a coarse-space dimension before spending on network training.</li>
+<li><a href="#gpu">GPU-Accelerated Differentiable Hybrid Global Optimization for Inverse Problems</a> — For deciding when a GPU swarm is a good initializer for local optimization.</li>
+<li><a href="#equations">Data-driven equation discovery with parameterized sparse regression and large language models</a> — For separating term proposal from numerical fitting and identifiability.</li></ol></section>
+<article class="paper-entry" id="two-grid">
+<div class="entry-kicker">Numerical analysis preprint · Strong scoped theory; model-problem experiments</div>
+<h2>1. Train the trunk, solve for the branch: a two-grid theory of deep-learning hybrid solvers for diffusion and wave problems</h2>
+<p class="paper-byline"><strong>Jan Willem van Beek, Victorita Dolean and Florian Richard</strong> · arXiv v1 · announced 30 December 2026 · <a href="https://arxiv.org/abs/2612.46403v1" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/jwfvanbeek/dlhim_theory" target="_blank" rel="noopener">Code ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>The analysis lets a solver designer ask whether stagnation is caused by insufficient coarse-space rank, a poorly chosen basis, or the coarse solve itself.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul><li>Identifies the hybrid cycle with a two-grid cycle when the neural correction is linear in the residual: the trunk gives prolongation, while the branch encodes restriction and the coarse solve.</li>
+<li>For a p-dimensional trunk, bounds the best one-cycle contraction from below by the (p+1)-st singular value of the repeated smoother in the chosen inner product. In the self-adjoint setting this is the next slow-mode magnitude; changing the branch alone cannot overcome the bound.</li>
+<li>For symmetric indefinite systems with a positive-definite smoother matrix, explains why one-cycle norm contraction requires enough coarse dimensions to capture the amplified modes associated with negative eigenvalues.</li>
+<li>Trains the trunk without labeled solutions on modes the smoother leaves behind and replaces end-to-end branch training with a Galerkin solve. The authors report attaining the bound on 1D and 2D Dirichlet Helmholtz tests and approaching it with absorbing boundaries.</li></ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The one-cycle bound is not a runtime bound. The author-run comparisons include end-to-end training, interpolation coarse spaces and shifted-Laplacian GMRES controls. The learned coarse matrix is dense; Table 6 explicitly compares iteration counts, not solves at equal cost. The paper links a code repository and documents model problems; no independent reproduction was identified.</p>
+<p><span class="paper-label">Read first</span><br>Start with §4.2 (Theorem 9), §4.3 for the indefinite case and Appendix A’s general singular-value bound (Theorem 16). Then read §5.5 and Table 6 for the iteration-count comparison.</p>
+</article>
+<article class="paper-entry" id="gpu">
+<div class="entry-kicker">Scientific software preprint · Useful implementation; qualified benchmark advantage</div>
+<h2>2. GPU-Accelerated Differentiable Hybrid Global Optimization for Inverse Problems</h2>
+<p class="paper-byline"><strong>Utkarsh Utkarsh, Aditya Pandey, Alan Edelman and Christopher Rackauckas</strong> · arXiv v1 · announced 29 December 2026 · <a href="https://arxiv.org/abs/2612.43916v1" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/SciML/ParallelParticleSwarms.jl" target="_blank" rel="noopener">Code ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>The engineering contribution is to keep batched, GPU-compatible model evaluations and gradient calculations in Julia rather than rewrite each inverse problem as a CUDA kernel.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul><li>Generates GPU kernels from compatible Julia objectives and uses particle-swarm candidates to seed projected L-BFGS inside the GPU kernel or a Levenberg–Marquardt least-squares phase.</li>
+<li>Reports that local refinement more than halves median loss on a neural-ODE fit. On the 86-parameter BioPreDyn B5 example, the hybrid and adaptive differential evolution both beat the published reference in every one-hour run; the swarm alone does not.</li>
+<li>At six seconds and a 10⁻⁶ objective-gap target on 510 trials covering 17 GPU-compatible BBOB functions in dimensions 3, 5 and 10, reports 489 successes versus 480 for adaptive differential evolution.</li>
+<li>The component control changes the interpretation: without differential-evolution refinement, competitive swarm plus L-BFGS solves 441 versus 315 for swarm alone; with refinement, the swarm alone solves 490. On B5, extra evaluations are more expensive and local least squares is more useful.</li></ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The implementation is public, and Appendix A pins SciMLBenchmarks cases, software and hardware. Equal clock time compares actual implementations, not algorithms with equal hardware utilization: the CPU baselines evaluate points serially, while the GPU batches them. Results depend on a GPU-compilable, AD-compatible objective and benchmark-specific settings; the heuristic is not a global optimality certificate. No independent replication was identified.</p>
+<p><span class="paper-label">Read first</span><br>Read §3.3 for projected L-BFGS and §4.5, Table 6, before interpreting the headline count in §4.4. Appendix A gives the benchmark configurations.</p>
+</article>
+<article class="paper-entry" id="equations">
+<div class="entry-kicker">Symbolic–numeric methods preprint · Controlled clean-data evidence; noisy recovery remains weak</div>
+<h2>3. Data-driven equation discovery with parameterized sparse regression and large language models</h2>
+<p class="paper-byline"><strong>William Anderson, Tiras Lin, Victoria Ehlinger, Nirmit Deshpande, Sarah Baker, Eric Duoss and Youngsoo Choi</strong> · arXiv v1 · announced 30 December 2026 · <a href="https://arxiv.org/abs/2612.45851v1" target="_blank" rel="noopener">Paper ↗</a></p>
+<p><span class="paper-label">Why it matters</span><br>Unknown frequencies or other nonlinear shape parameters can make a fixed SINDy dictionary impractical. Here the language model proposes parameterized terms, while sparse regression and validation determine what to retain.</p>
+<div class="result-claims"><p><span class="paper-label">Primary contributions</span></p><ul><li>Combines weak-form regression with variable projection to eliminate linear coefficients from the nonlinear fit, then uses sparse thresholding to choose terms.</li>
+<li>With oracle libraries and noiseless ODEBench data, recovers 42 of 43 nonpolynomial equations. This isolates fitting ability when the necessary functional forms are supplied; it is not a blind-discovery result.</li>
+<li>With two agents proposing candidate libraries, reports 74.0% complete-system recovery on 63 clean ODEBench systems versus 28.3% for LLM-guided PySR; recovery on the 26 nonpolynomial systems is 40.0%. Removing the iterative discovery loop reduces that 40.0% to 15.4%.</li>
+<li>Derives a local sensitivity result explaining how errors in nonlinear shape parameters can propagate into the fitted linear coefficients, helping explain the degradation under measurement noise.</li></ul></div>
+<p><span class="paper-label">Evidence and caution</span><br>The comparison uses anonymized ODEBench tasks, baselines and targeted ablations. Anonymization does not establish absence of training exposure; the benchmark is synthetic, and a small numerical residual does not certify symbolic correctness. The appendix describes numerical settings and prompting; no public implementation for this paper or independent replication was identified.</p>
+<p><span class="paper-label">Read first</span><br>Read §2.4 for variable projection, §4 for the sensitivity result and Tables 2–3 plus §6.4 for recovery, model dependence and ablations.</p>
+</article>
+<section class="signal-hype" aria-labelledby="signal-hype-title"><h2 id="signal-hype-title">Signal versus hype</h2><p>Use the rank bound to decide what a learned coarse model can plausibly fix. Use the solver ablations to decide whether gradients repay their cost. Use held-out trajectories and identifiability diagnostics before treating proposed equations as recovered laws. The papers do not establish mesh-independent learned solvers, a universally faster global optimizer, or reliable equation discovery from noisy measurements.</p></section>
+<p class="editorial-note">Selection and commentary are editorial. Reported numerical results are claims made by the cited authors and are distinguished from independent validation.</p>
+<nav class="digest-nav" aria-label="Math and AI digest issues"><a href="2026-12-25-math-ai-digest.html">← Previous issue</a><a href="../math-ai.html">All Math &amp; AI issues</a><span aria-current="page">Latest issue</span></nav>
+</main><footer class="site-footer">© 2026 Hassan Mohammad. Built with plain HTML &amp; CSS, hosted on GitHub Pages.</footer></body></html>
